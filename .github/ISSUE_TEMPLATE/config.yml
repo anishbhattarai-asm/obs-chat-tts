@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting
+    url: https://github.com/anishbhattarai-asm/obs-chat-tts#troubleshooting
+    about: Most problems (no sound, chat not connecting, key errors) are covered here.

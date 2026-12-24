@@ -1,0 +1,17 @@
+# secrets
+.env
+
+# local state and logs
+data/
+logs/
+
+# dependencies and tools
+node_modules/
+.venv/
+
+# release build
+build/cache/
+dist/
+
+# personal values for the scan (never commit)
+.private-patterns.txt

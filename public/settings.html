@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tts-token" content="{{TOKEN}}">
+<title>Chat TTS setup</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="control settings">
+<header>
+  <h1 id="page-title">Chat TTS setup</h1>
+  <nav class="links"><a href="/control">Control page</a> <a href="/settings" id="link-settings">Settings</a></nav>
+  <div id="steps" class="steps" aria-label="Setup steps"></div>
+</header>
+
+<main>
+  <section class="panel step" data-step="welcome">
+    <h2>Welcome, and what happens with your data</h2>
+    <p>Chat TTS reads your YouTube live chat aloud in OBS. Before you start:</p>
+    <ul class="notice">
+      <li>It reads your stream's <b>public live chat</b> with the YouTube Data API, using an API key that you create. Chat TTS uses YouTube API Services.</li>
+      <li>The text of each message it speaks is sent to <b>Microsoft's online text-to-speech service</b> (the voices used by Microsoft Edge). That service is unofficial for this use and may change or stop working at any time.</li>
+      <li>Everything else stays on this PC, in your user folder: your key, settings, nicknames and logs. Logs of skipped messages are deleted after 30 days.</li>
+      <li>Once a day it asks GitHub whether a newer version exists (you can turn this off). Nothing is installed by itself, and there is no tracking.</li>
+      <li>The word filter catches a lot, but no filter is perfect. You stay responsible for what plays on your stream.</li>
+      <li>Chat TTS is not made by, affiliated with or endorsed by YouTube, Google, Microsoft or OBS.</li>
+    </ul>
+    <p>By using Chat TTS you agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms of Service</a>. Google's handling of data is described in the <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. Chat TTS's own privacy notice is in the <a href="https://github.com/anishbhattarai-asm/obs-chat-tts#privacy" target="_blank" rel="noopener noreferrer">README</a>.</p>
+    <label class="toggle big"><input type="checkbox" id="agree"> I have read this and agree</label>
+    <p id="agree-note" class="detail"></p>
+  </section>
+
+  <section class="panel step" data-step="key">
+    <h2>Your YouTube API key</h2>
+    <p>Chat TTS needs a free key from Google to read your chat. It takes about 5 minutes, once:</p>
+    <ol class="howto">
+      <li>Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener noreferrer">Google Cloud: new project</a> and sign in. Name it (for example <i>Chat TTS</i>) and press <b>Create</b>.</li>
+      <li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener noreferrer">YouTube Data API v3</a>, check that your new project is selected at the top, and press <b>Enable</b>.</li>
+      <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Credentials</a>, press <b>Create credentials</b>, then <b>API key</b>, and copy the key.</li>
+      <li>Recommended: press <b>Edit API key</b>, under <b>API restrictions</b> choose <b>Restrict key</b> and tick only <b>YouTube Data API v3</b>, then <b>Save</b>. Leave <b>Application restrictions</b> at <b>None</b>.</li>
+      <li>Paste the key below and press <b>Check key</b>.</li>
+    </ol>
+    <p class="detail">The key is saved only on this PC. It is never shown again, logged, or included in exported settings. Google gives each key a daily quota that is plenty for chat; no payment details are needed.</p>
+    <div id="key-saved" class="ok-line" hidden>A key is saved. <button type="button" id="key-recheck" class="quiet">Check it again</button> <button type="button" id="key-remove" class="quiet">Remove it</button></div>
+    <form id="key-form" class="row" autocomplete="off">
+      <input id="key" type="password" placeholder="Paste your API key" spellcheck="false" autocomplete="off" aria-label="YouTube API key" maxlength="100">
+      <button type="submit">Check key</button>
+    </form>
+    <p id="key-note" class="detail" aria-live="polite"></p>
+  </section>
+
+  <section class="panel step" data-step="channel">
+    <h2>Your channel</h2>
+    <p>Paste your channel's link or @handle. Chat TTS then finds your live stream by itself when you start streaming in OBS.</p>
+    <form id="channel-form" class="row" autocomplete="off">
+      <input id="channel" placeholder="https://www.youtube.com/@yourname, or @yourname" maxlength="200" aria-label="Channel link or @handle">
+      <button type="submit">Look up</button>
+    </form>
+    <div id="channel-found" class="ok-line" hidden><span id="channel-name"></span> <button type="button" id="channel-confirm">Yes, this is my channel</button></div>
+    <p id="channel-note" class="detail" aria-live="polite"></p>
+    <p class="detail">Unlisted streams cannot be found this way; paste their link on the control page instead.</p>
+  </section>
+
+  <section class="panel step" data-step="languages">
+    <h2>Languages and voices</h2>
+    <p>Messages are read in the language they are written in. The <b>main language</b> also reads messages typed in English letters.</p>
+    <div class="row"><label for="main-lang">Main language</label> <select id="main-lang"></select></div>
+    <h3>Also read</h3>
+    <div id="extra-langs" class="checks"></div>
+    <h3>Voices</h3>
+    <div id="voice-rows" class="voices"></div>
+    <div class="row"><button type="button" id="langs-save">Save languages</button></div>
+    <p id="langs-note" class="detail" aria-live="polite"></p>
+  </section>
+
+  <section class="panel step" data-step="stream">
+    <h2>Stream size</h2>
+    <p>How often one person may be read. You can change this any time on the control page.</p>
+    <label class="choice"><input type="radio" name="size" value="small"> <b>Small stream</b>: one message per person every 10 s, at most 20 in 10 minutes</label>
+    <label class="choice"><input type="radio" name="size" value="busy"> <b>Busy stream</b>: one message per person every 30 s, at most 5 in 10 minutes</label>
+    <p class="detail">At most 8 messages are read per minute in total, and the queue holds 3.</p>
+    <p id="size-note" class="detail" aria-live="polite"></p>
+  </section>
+
+  <section class="panel step" data-step="check">
+    <h2>Final check</h2>
+    <ul id="checklist" class="checklist"></ul>
+    <div class="row"><button type="button" id="test-obs" class="quiet">Play a test message through OBS</button></div>
+    <p id="check-note" class="detail" aria-live="polite"></p>
+  </section>
+
+  <section class="panel only-settings" data-step="more">
+    <h2>More settings</h2>
+    <form id="more-form" class="form-grid">
+      <label>Names before messages <select id="s-names"><option value="all">Nicknames, else YouTube names</option><option value="regulars">Only nicknames of regulars</option><option value="off">No names</option></select></label>
+      <label>Only messages starting with a command <span><input type="checkbox" id="s-ttsonly"> <input id="s-prefix" maxlength="20" aria-label="Command"></span></label>
+      <label>Who can trigger <select id="s-who"><option value="everyone">Everyone</option><option value="members">Members and moderators</option><option value="mods">Moderators only</option><option value="allowlist">Only people in allowed-users.txt</option></select></label>
+      <label>Speed <input id="s-speed" type="number" min="0.5" max="2" step="0.05"></label>
+      <label>Volume <input id="s-volume" type="number" min="0" max="100" step="1"></label>
+      <label>Longest message (characters) <input id="s-maxchars" type="number" min="5" max="500"></label>
+      <label>Longest speech (seconds) <input id="s-maxsec" type="number" min="1" max="60"></label>
+      <label>Find my live stream when OBS starts streaming <input type="checkbox" id="s-auto"></label>
+      <label>Check once a day for a new version <input type="checkbox" id="s-updates"></label>
+      <div class="row"><button type="submit">Save</button></div>
+    </form>
+    <p id="more-note" class="detail" aria-live="polite"></p>
+  </section>
+
+  <section class="panel only-settings" data-step="backup">
+    <h2>Export and import</h2>
+    <p>Saves your settings, nicknames and your own word lists to a file, for a new PC or a friend. The API key is never included.</p>
+    <div class="row">
+      <button type="button" id="export">Export settings</button>
+      <label class="file-button"><input type="file" id="import" accept=".json,application/json"> <span>Import settings</span></label>
+    </div>
+    <p id="backup-note" class="detail" aria-live="polite"></p>
+    <p class="detail">Your user folder: <code id="user-folder"></code></p>
+  </section>
+
+  <nav class="panel wizard-nav">
+    <button type="button" id="back" class="quiet">Back</button>
+    <span id="step-label" class="meta"></span>
+    <button type="button" id="next">Next</button>
+  </nav>
+</main>
+<script src="/static/settings.js"></script>
+</body>
+</html>

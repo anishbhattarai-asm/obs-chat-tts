@@ -1,0 +1,9 @@
+# Words or phrases that are never treated as blocked, even if a blocklist
+# entry, a joined spelling, or the Devanagari conversion would match them.
+# One per line; "#" starts a comment. Reloaded automatically.
+#
+# Whole-word matching already keeps words like class, Scunthorpe, Gandhi,
+# chutney, cocktail and therapist safe, so this list starts nearly empty.
+# Add an entry here when you see an innocent message in the blocked log.
+
+scunthorpe

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tts-token" content="{{TOKEN}}">
+<title>Chat TTS control</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="control">
+<header>
+  <h1>Chat TTS</h1>
+  <div id="chips" class="chips" aria-live="polite"></div>
+  <nav class="links"><a href="/settings">Settings</a></nav>
+</header>
+<div id="banner" class="banner" hidden></div>
+
+<main>
+  <section class="panel">
+    <h2>Status</h2>
+    <dl id="status" class="status"></dl>
+  </section>
+
+  <section class="panel">
+    <h2>YouTube stream</h2>
+    <form id="connect" class="row">
+      <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" aria-label="YouTube video URL">
+      <button type="submit">Connect</button>
+      <button type="button" data-action="findstream" class="quiet" title="Look for a live stream on your channel (youtube.channelId)">Find my stream</button>
+      <button type="button" data-action="disconnect" class="quiet">Disconnect</button>
+      <button type="button" data-action="reconnect" class="quiet">Reconnect</button>
+    </form>
+    <p class="detail">When OBS starts streaming, your live video is found and connected by itself. Unlisted streams are not found that way: paste their URL here.</p>
+    <p id="chat-detail" class="detail"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Playback</h2>
+    <div class="row">
+      <button type="button" id="pause-btn" data-action="pause">Pause</button>
+      <button type="button" data-action="skip">Skip current</button>
+      <button type="button" data-action="clear">Clear queue</button>
+      <button type="button" data-action="stop" class="danger">Stop</button>
+      <button type="button" data-action="test" class="quiet" title="Speak one test message through the OBS overlay">Test voice</button>
+      <label class="toggle"><input type="checkbox" id="approval"> Approval mode</label>
+    </div>
+    <p id="now" class="now"></p>
+    <h3>Queue</h3>
+    <ul id="queue" class="list"></ul>
+    <div id="pending-wrap" hidden>
+      <h3>Waiting for approval</h3>
+      <ul id="pending" class="list"></ul>
+    </div>
+  </section>
+
+  <section class="panel" id="limits-panel" hidden>
+    <h2>Limits</h2>
+    <div class="row">
+      <button type="button" id="preset-small" class="quiet" title="1 per 10 s per person, 20 per 10 min">Small stream</button>
+      <button type="button" id="preset-busy" class="quiet" title="1 per 30 s per person, 5 per 10 min">Busy stream</button>
+      <span id="limits-from" class="meta"></span>
+    </div>
+    <form id="limits-form">
+      <div class="limits">
+        <label>Per person: 1 message every <span><input id="lim-interval" type="number" min="0" max="3600" required> s</span></label>
+        <label>Per person: at most <span><input id="lim-max" type="number" min="1" max="1000" required> per <input id="lim-window" type="number" min="1" max="1440" required> min</span></label>
+        <label>Same text again after <span><input id="lim-dup" type="number" min="0" max="3600" required> s</span></label>
+        <label>Everyone together: at most <span><input id="lim-global" type="number" min="1" max="120" required> per min</span></label>
+        <label>Queue holds <span><input id="lim-queue" type="number" min="1" max="100" required> messages</span></label>
+        <label><span><input id="lim-reg" type="checkbox"> Nicknamed regulars: 1 every</span> <span><input id="lim-reg-sec" type="number" min="1" max="3600" required> s</span></label>
+      </div>
+      <div class="row">
+        <button type="submit">Save limits</button>
+        <button type="button" id="limits-reset" class="quiet" title="Forget the control page's limits and use config.json's">Use config.json values</button>
+      </div>
+      <p id="limits-note" class="detail" aria-live="polite"></p>
+    </form>
+    <p class="detail">Only spoken or waiting messages count: a message that was skipped or dropped never uses up a limit or makes a retry a duplicate. Only blocked words, links and phone numbers count toward the automatic mute.</p>
+  </section>
+
+  <section class="panel" id="names-panel">
+    <h2>Regulars and names</h2>
+    <p id="names-mode" class="detail"></p>
+    <form id="reg-form" class="row">
+      <input id="reg-who" placeholder="Channel URL, @handle or channel ID" maxlength="200" autocomplete="off" aria-label="Who: channel URL, @handle or channel ID">
+      <input id="reg-nick" class="nick" placeholder="Nickname to say" maxlength="30" autocomplete="off" aria-label="Nickname to say">
+      <button type="submit">Save</button>
+      <button type="button" id="reg-test" class="quiet" title="Hear how this person's name will be said">Test</button>
+      <button type="button" id="reg-clear" class="quiet">Clear</button>
+    </form>
+    <p id="reg-note" class="detail" aria-live="polite"></p>
+    <input id="reg-search" type="search" placeholder="Search names and nicknames" autocomplete="off" aria-label="Search regulars and recent chatters">
+    <div class="cols">
+      <div>
+        <h3>Regulars <span id="reg-count" class="meta"></span></h3>
+        <ul id="regulars" class="list small names"></ul>
+      </div>
+      <div>
+        <h3>Recent chatters <span class="meta">(messages since the app started)</span></h3>
+        <ul id="chatters" class="list small names"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel two">
+    <form id="mute" class="stack">
+      <h2>Mute a user</h2>
+      <input id="mute-user" placeholder="Channel ID or display name" autocomplete="off" aria-label="Channel ID or display name">
+      <div class="row"><input id="mute-min" type="number" min="1" max="1440" value="15" aria-label="Minutes"><span>minutes</span><button type="submit">Mute</button></div>
+      <ul id="mutes" class="list small"></ul>
+    </form>
+    <form id="word" class="stack">
+      <h2>Block a word</h2>
+      <input id="word-text" placeholder="word, word* or a phrase" maxlength="60" autocomplete="off" aria-label="Word to block">
+      <button type="submit">Block this word</button>
+      <p class="detail">Takes effect within a second. Your own words are kept in my-blocked-words.txt in %APPDATA%\ChatTTS; words that must never be blocked go in my-allowed-words.txt there.</p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Blocked messages</h2>
+    <ul id="blocked" class="list small"></ul>
+  </section>
+
+  <section class="panel two">
+    <div><h2>Recently spoken</h2><ul id="spoken" class="list small"></ul></div>
+    <div><h2>Counts</h2><dl id="stats" class="stats"></dl></div>
+  </section>
+</main>
+<script src="/static/control.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+name: Idea or request
+description: Suggest a feature, a language or a voice
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Chat TTS to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help your stream?

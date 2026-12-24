@@ -1,0 +1,40 @@
+name: Something is not working
+description: Report a problem with Chat TTS
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before posting, remove anything private: your API key, stream key, channel ID if you prefer, and viewers' names or messages.
+  - type: input
+    id: version
+    attributes:
+      label: Chat TTS version
+      description: Shown on the control page (Version chip) or in app\package.json.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: obs
+    attributes:
+      label: OBS and Windows version
+      placeholder: "OBS 33.0, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Script status line
+      description: In OBS, Tools > Scripts > chat-tts.lua, copy the Status text.
+  - type: textarea
+    id: log
+    attributes:
+      label: Last lines of the app log
+      description: "%APPDATA%\\ChatTTS\\logs\\app.log (only when started by OBS). Remove anything private first."
+      render: text

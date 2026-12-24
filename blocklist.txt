@@ -1,0 +1,238 @@
+# Blocked words. One entry per line; "#" starts a comment. Saved changes
+# apply within about a second, no restart needed.
+#
+#   word      the whole word only ("ass" does not block "class")
+#   word*     words starting with it (fuck* blocks fucking, fucker)
+#   *word     words ending with it
+#   *word*    anywhere inside a word (risky: use rarely)
+#   two words a phrase
+#
+# Case, accents, zero width characters, look-alike letters, leetspeak
+# (@=a 0=o 1=i 3=e $=s), repeated letters, and spaced or dotted letters
+# (f u c k, b.a.d) are handled for you, so one spelling per word is enough.
+# Gurmukhi entries are compared after conversion to Devanagari, and Roman
+# chat is also converted to Devanagari and checked against the Devanagari
+# entries. If an innocent word gets blocked, add it to allowlist.txt.
+
+# English
+fuck*
+motherfuck*
+*fucker
+fuk
+fuking
+fukin
+fck
+fcking
+shit
+shits
+shitty
+shitting
+shithead
+bullshit
+dipshit
+horseshit
+bitch*
+bastard
+bastards
+asshole*
+arsehole*
+ass
+dumbass
+jackass
+asswipe
+dick
+dicks
+dickhead*
+cock
+cocks
+cocksucker*
+cunt*
+pussy
+pussies
+slut*
+whore*
+nigger*
+nigga*
+faggot*
+fag
+fags
+retard
+retards
+retarded
+rape
+rapist
+kys
+kill yourself
+kill urself
+porn*
+nudes
+cum
+cumshot
+tits
+boobs
+penis
+vagina
+sex
+
+# Hindi, Roman script
+# Left out on purpose because they are common innocent words or abbreviations:
+# bc (because), mc (Minecraft), chod (chhod do = leave it), kutta (dog),
+# saala, kamina, chakka (a six in cricket), katwa (get it cut), gandi (dirty).
+madarchod*
+maderchod*
+madharchod*
+behenchod*
+bhenchod*
+bahenchod*
+bhanchod*
+benchod*
+bhen ke lode
+behen ke lode
+bkl
+bhosd*
+bhosad*
+bhosri*
+bsdk
+chutiya*
+chutiye
+chutia*
+chut
+maa ki chut
+behen ki chut
+# "teri maa ki" alone is the usual start of an insult. Added 2026-12-23
+# after it was spoken on stream; it also blocks the rare innocent "teri maa
+# ki tabiyat" (your mother's health). Remove these two lines if that matters.
+teri maa ki
+teri ma ki
+teri behen ki
+teri bhen ki
+tmkc
+gaand
+gaandu
+gand mara
+lund
+lauda
+laude
+lavda
+lavde
+lodu
+ke lode
+randi*
+randwa
+harami
+haramkhor
+haramzada*
+haramjada*
+bhadwa
+bhadwe
+bhadva
+bhadve
+chinal
+chhinal
+jhaatu
+jhant*
+chodu
+chudai
+chudwa*
+mkc
+chamar
+bhangi
+katua
+
+# Hindi, Devanagari
+मादरचोद
+मादरचोत
+बहनचोद
+बहनचोत
+भेनचोद
+भैनचोद
+भोसड़ी*
+भोसड़ा
+भोसड़े
+चूतिया*
+चुतिया*
+चूतिये
+चूत
+माँ की चूत
+गांड
+गाँड
+गान्ड
+गांडू
+गाण्डू
+लंड
+लण्ड
+लौड़ा
+लौड़े
+लवड़ा
+रंडी*
+रण्डी*
+रन्डी*
+हरामी
+हरामखोर
+हरामज़ादा*
+हरामजादे
+भड़वा
+भड़वे
+छिनाल
+चिनाल
+झाटू
+झांटू
+झांट*
+चुदाई
+चमार
+भंगी
+कटुआ
+
+# Punjabi, Roman script
+# Left out on purpose: kutti (also Tamil for "little one"), bund (band = closed), lun (loon),
+# tatte (tatta = hot), lulli.
+pencho
+penchod*
+pehnchod*
+bhainchod*
+phudi*
+fuddi*
+fudi
+
+kanjar
+kanjri
+maa di phudi
+bhen di phudi
+
+# Punjabi, Gurmukhi
+ਭੈਣਚੋਦ
+ਭੈਨਚੋਦ
+ਪੈਂਚੋ
+ਫੁੱਦੀ
+ਫੁਦੀ
+ਕੰਜਰ
+ਕੰਜਰੀ
+ਚੂਤੀਆ
+ਚੁਤੀਆ
+ਗਾਂਡੂ
+ਰੰਡੀ
+ਹਰਾਮਜ਼ਾਦਾ
+
+# Nepali, Roman script
+# Left out on purpose: geda (also seed or pellet), bhalu (bear), boksi, kukur.
+muji
+mujhi
+mujiko
+machikne*
+machhikne*
+mchikne
+lado
+puti
+randiko
+
+# Nepali, Devanagari
+मुजी
+मुजीको
+माचिक्ने
+मचिक्ने
+लाडो
+पुती
+
+# Spelling variants that the strict short-word matching does not fold
+phuck*
+muzi

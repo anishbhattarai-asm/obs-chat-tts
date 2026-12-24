@@ -1,0 +1,29 @@
+{
+  "name": "obs-chat-tts",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "description": "Reads your YouTube live chat aloud in OBS, in the language each message is written in, with free online voices.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anishbhattarai-asm/obs-chat-tts.git"
+  },
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "fake": "node src/main.js --fake",
+    "fake-spam": "node src/main.js --fake=spam",
+    "test": "node --test test/",
+    "spam-test": "node scripts/spam-test.js",
+    "demo": "node src/main.js --demo",
+    "build": "node scripts/build.mjs",
+    "fetch-node": "node scripts/fetch-node.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "msedge-tts": "2.1.1"
+  }
+}
